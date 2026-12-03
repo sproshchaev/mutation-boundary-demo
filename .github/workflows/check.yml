@@ -1,0 +1,19 @@
+name: Check experiment
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: ./run.sh
+      - name: Show boundary mutation evidence
+        run: |
+          cat target/before/pit-reports/mutations.xml
+          cat target/after/pit-reports/mutations.xml
